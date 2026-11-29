@@ -1,0 +1,32 @@
+name: GSMBridge
+options:
+  bundleIdPrefix: com.saeed
+targets:
+  GSMBridge:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: .
+        excludes:
+          - "**/*.yml"
+          - "**/*.md"
+          - "**/*.ipa"
+          - "**/*.sh"
+          - "build/**"
+          - "Payload/**"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.saeed.gsmbridge
+        INFOPLIST_FILE: Info.plist
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        ENABLE_BITCODE: NO
+        SWIFT_VERSION: "5.0"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+    dependencies:
+      - sdk: CallKit.framework
+      - sdk: AVFoundation.framework
+      - sdk: Network.framework
